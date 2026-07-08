@@ -1,26 +1,113 @@
 @import "tailwindcss";
 
+/* ------------------------------------------------------------------ */
+/*  ESTADO FIT — Design Tokens (Tailwind v4 @theme)                    */
+/*  Paleta del spec Kafoska: verde oscuro profundo + ámbar + cream.    */
+/* ------------------------------------------------------------------ */
+@theme {
+  /* ── BASE ── */
+  --color-bg: #152615; /* verde oscuro profundo — fondo global */
+  --color-bg-soft: #1c331c; /* verde + luz — bandas alternas / cards */
+  --color-bg-deep: #0e1c0e; /* verde más oscuro — footer */
+
+  /* ── ACENTOS ── */
+  --color-amber: #ffa929; /* ámbar — display, subtítulos, CTA */
+  --color-amber-soft: #ffc266; /* ámbar + luz — hover */
+  --color-cream: #fffbf5; /* off-white — texto UI, bordes */
+
+  /* ── CONTRASTE / bloques claros (ritmo Loafly) ── */
+  --color-ink: #16240f; /* texto oscuro sobre secciones claras */
+  --color-peach: #f6ba6f; /* fondo galería — durazno cálido */
+  --color-card-dark: #1d130b; /* card testimonios — marrón profundo */
+
+  /* ── FUNCIONAL ── */
+  --color-blur-glow: rgba(38, 38, 38, 0.8); /* círculo blur del hero */
+  --color-line: rgba(255, 251, 245, 0.14); /* bordes tenues sobre verde */
+
+  /* Tipografía
+     display = Sora 800 (palabra gigante ESTADO, titulares)
+     sans    = Switzer 300/400 (body, nav, labels) */
+  --font-display: var(--font-sora), "Arial Black", system-ui, sans-serif;
+  --font-sans: "Switzer", "Switzer Placeholder", ui-sans-serif, system-ui, sans-serif;
+
+  /* Radios */
+  --radius: 12px;
+  --radius-lg: 20px;
+
+  /* Easing */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Animaciones */
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Base                                                              */
+/* ------------------------------------------------------------------ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --container: 1200px;
+  --px: 20px;
+}
+@media (min-width: 768px) {
+  :root { --px: 44px; }
+}
+@media (min-width: 1280px) {
+  :root { --px: 50px; }
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  border-color: var(--color-line);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: auto;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-cream);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-amber);
+  color: var(--color-bg);
+}
+
+/* Eyebrow — label pequeño en mayúsculas con tracking amplio */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--color-amber);
+}
+.eyebrow::before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: var(--color-amber);
+}
+.eyebrow.is-centered::after {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: var(--color-amber);
 }
